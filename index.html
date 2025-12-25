@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashvi's Cozy Christmas Hub</title>
+    <style>
+        /* Modern & Cozy Styling */
+        :root {
+            --bg-dark: #050a14;
+            --gold: #f8b229;
+            --holiday-red: #d42426;
+            --soft-white: #f0f4f8;
+        }
+
+        body { 
+            background: var(--bg-dark); 
+            color: var(--soft-white); 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; padding: 0; text-align: center; 
+            overflow-x: hidden; scroll-behavior: smooth;
+        }
+
+        /* Navigation Bar */
+        nav { 
+            background: rgba(5, 10, 20, 0.8); 
+            padding: 20px; position: fixed; width: 100%; top: 0; 
+            z-index: 1000; backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        nav a { color: var(--soft-white); text-decoration: none; margin: 0 20px; font-weight: 500; letter-spacing: 1px; transition: 0.3s; }
+        nav a:hover { color: var(--gold); }
+
+        /* Hero Header */
+        header { 
+            padding: 200px 20px 150px; 
+            background: linear-gradient(rgba(5, 10, 20, 0.7), rgba(5, 10, 20, 0.7)), 
+                        url('https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover; background-position: center;
+        }
+        h1 { font-size: 4em; margin: 0; font-weight: 700; letter-spacing: -1px; }
+        .subtitle { font-size: 1.2em; color: var(--gold); margin-top: 10px; font-style: italic; }
+
+        /* ✨ Aesthetic Glass Countdown Bar ✨ */
+        #countdown-container { margin-top: 40px; }
+        #countdown { 
+            font-size: 1.2em; 
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(20px);
+            display: inline-block; 
+            padding: 20px 50px; 
+            border-radius: 20px; 
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--soft-white);
+            animation: breathe 4s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { border-color: rgba(255, 255, 255, 0.2); transform: scale(1); }
+            50% { border-color: var(--gold); transform: scale(1.02); }
+        }
+
+        /* Sections */
+        .section { padding: 100px 20px; max-width: 800px; margin: auto; }
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.03); 
+            padding: 50px; border-radius: 40px; 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        /* Interactive Elements */
+        #giftDisplay { font-size: 2.2em; min-height: 80px; margin: 30px 0; color: var(--gold); font-weight: bold; }
+        button { 
+            background: var(--holiday-red); color: white; border: none; 
+            padding: 20px 50px; font-size: 1.1em; border-radius: 100px; 
+            cursor: pointer; transition: 0.4s; font-weight: 600; 
+            box-shadow: 0 10px 20px rgba(212, 36, 38, 0.3);
+        }
+        button:hover { background: white; color: var(--holiday-red); transform: translateY(-5px); box-shadow: 0 15px 30px rgba(255,255,255,0.2); }
+
+        /* Footer */
+        footer { padding: 80px; background: #02050a; color: rgba(255,255,255,0.4); font-size: 0.9em; }
+
+        /* Snow Effect */
+        .snowflake { position: fixed; top: -10px; color: white; animation: fall linear infinite; pointer-events: none; z-index: 1001; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#game">Surprise</a>
+        <a href="#about">The Creator</a>
+    </nav>
+
+    <header id="home">
+        <h1>Winter Magic</h1>
+        <div class="subtitle">A festive digital experience by Yashvi</div>
+        <div id="countdown-container">
+            <div id="countdown">Calculating the magic...</div>
+        </div>
+    </header>
+
+    <div class="section" id="game">
+        <div class="glass-card">
+            <h2 style="color: var(--soft-white); opacity: 0.7; text-transform: uppercase; font-size: 0.9em; letter-spacing: 2px;">The Mystery Box</h2>
+            <div id="giftDisplay">Ready to unwrap?</div>
+            <button onclick="revealGift()">GET A SURPRISE</button>
+        </div>
+    </div>
+
+    <div class="section" id="about">
+        <div class="glass-card" style="text-align: left;">
+            <h2 style="color: var(--gold); margin-top: 0;">Hi, I'm Yashvi Thakar 👋</h2>
+            <p style="line-height: 1.8; opacity: 0.9;">
+                Welcome to my cozy corner of the internet. I'm a student explorer in the tech world. 
+                This project was born out of a desire to stop worrying about "complex code" and start 
+                focusing on the <strong>vibe</strong> of creation.
+                <br><br>
+                Built during the <strong>Code at Christmas 2025</strong> event, this site uses AI-assisted 
+                Vibe Coding to prove that anyone can bring a festive idea to life. Thanks for stopping by!
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Hand-crafted with ✨ by Yashvi Thakar</p>
+        <p>Built for Girls Leading Tech | December 2025</p>
+    </footer>
+
+    <script>
+        // --- ❄️ AESTHETIC SNOWFALL ---
+        function createSnow() {
+            const snow = document.createElement('div');
+            snow.innerHTML = "❄️";
+            snow.className = 'snowflake';
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = Math.random() * 3 + 5 + 's';
+            snow.style.opacity = Math.random() * 0.7 + 0.3;
+            snow.style.fontSize = Math.random() * 10 + 10 + 'px';
+            document.body.appendChild(snow);
+            setTimeout(() => snow.remove(), 7000);
+        }
+        setInterval(createSnow, 200);
+
+        // --- 🎁 SURPRISE SCRIPT ---
+        function revealGift() {
+            const items = [
+                "A digital hug from Santa 🎅", 
+                "A ticket to a Northern Lights tour 🌌", 
+                "A magical self-refilling mug of tea 🍵", 
+                "A warm, virtual fuzzy blanket 🧶", 
+                "A secret map to the North Pole 🗺️"
+            ];
+            const display = document.getElementById('giftDisplay');
+            display.style.opacity = 0;
+            setTimeout(() => {
+                display.innerText = items[Math.floor(Math.random()*items.length)];
+                display.style.opacity = 1;
+            }, 300);
+        }
+
+        // --- ⏳ COUNTDOWN SCRIPT ---
+        function updateCountdown() {
+            const now = new Date();
+            const nextYear = now.getFullYear() + (now.getMonth() == 11 && now.getDate() > 25 ? 1 : 0);
+            const nextChristmas = new Date(`Dec 25, ${nextYear} 00:00:00`).getTime();
+            const gap = nextChristmas - now.getTime();
+
+            const d = Math.floor(gap / (1000 * 60 * 60 * 24));
+            const h = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            
+            if (d === 0 && h === 0) {
+                document.getElementById('countdown').innerText = "Merry Christmas! It's Today!";
+            } else {
+                document.getElementById('countdown').innerText = `${d}D : ${h}H UNTIL NEXT CHRISTMAS`;
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
